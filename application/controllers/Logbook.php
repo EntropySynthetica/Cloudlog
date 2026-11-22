@@ -1713,7 +1713,7 @@ class Logbook extends CI_Controller
 				$ret .= '<th>' . $ctx->lang->line('gen_hamradio_operator') . '</th>';
 				break;
 			case 'Comment': 
-				$ret.= '<th>'.$ctx->lang->line('gen_hamradio_comment').'</th>'; 
+				$ret.= '<th>'.$ctx->lang->line('general_word_comment').'</th>'; 
 				break;
 		}
 		return $ret;
