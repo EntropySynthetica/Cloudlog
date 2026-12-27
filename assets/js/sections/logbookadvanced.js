@@ -99,7 +99,8 @@ function getVisibleColumnIndex(columnKey) {
 		{ key: 'cqzone', visible: user_options.cqzone && user_options.cqzone.show == 'true' },
 		{ key: 'iota', visible: user_options.iota && user_options.iota.show == 'true' },
 		{ key: 'pota', visible: user_options.pota && user_options.pota.show == 'true' },
-		{ key: 'operator', visible: user_options.operator && user_options.operator.show == 'true' }
+		{ key: 'operator', visible: user_options.operator && user_options.operator.show == 'true' },
+		{ key: 'comment', visible: user_options.comment && user_options.comment.show == 'true' }
 	];
 
 	for (var i = 0; i < visibleColumns.length; i++) {
@@ -254,6 +255,9 @@ function updateRow(qso) {
 	if ( (user_options.operator) && (user_options.operator.show == "true")){
 		cells.eq(c++).html(qso.operator);
 	}
+	if ( (user_options.comment) && (user_options.comment.show == "true")){
+		cells.eq(c++).text(qso.comment);
+	}
 
 	$('[data-bs-toggle="tooltip"]').tooltip();
 	return row;
@@ -359,6 +363,9 @@ function loadQSOTable(rows) {
 		}
 		if ((user_options.operator) && (user_options.operator.show == "true")){
 			data.push(qso.operator);
+		}
+		if (user_options.comment.show == "true"){
+			data.push($('<div>').text(qso.comment).html());
 		}
 
 		let createdRow = table.row.add(data).index();
@@ -1544,6 +1551,7 @@ function loadMap(data) {
 				pota: $('#useroptions input[name="pota"]').is(':checked') ? true : false,
 				operator: $('#useroptions input[name="operator"]').is(':checked') ? true : false,
 				stationLocation: $('#useroptions input[name="stationLocation"]').is(':checked') ? true : false,
+				comment: $('#useroptions input[name="comment"]').is(':checked') ? true : false,
 			},
 			success: function(data) {
 				$('#saveButton').prop("disabled", false);

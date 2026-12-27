@@ -51,6 +51,9 @@ if (!function_exists('echo_table_header_col')) {
             case 'Name':
                 echo '<th>' . $ctx->lang->line('general_word_name') . '</th>';
                 break;
+            case 'Comment':
+                echo '<th>' . $ctx->lang->line('general_word_comment') . '</th>';
+                break;
             case 'Flag':
                 echo '<th>&nbsp;</th>';
                 break;
@@ -145,6 +148,9 @@ if (!function_exists('echo_table_col')) {
                 break;
             case 'Name':
                 echo '<td>' . ($row->COL_NAME) . '</td>';
+                break;
+            case 'Comment':
+                echo '<td>' . htmlspecialchars($row->COL_COMMENT ?? '', ENT_QUOTES, 'UTF-8') . '</td>';
                 break;
             case 'Flag':
                 $ci->load->library('DxccFlag');

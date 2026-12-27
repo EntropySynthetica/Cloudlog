@@ -23,6 +23,7 @@ $column_items = [
 	['name' => 'iota', 'label' => lang('gen_hamradio_iota')],
 	['name' => 'pota', 'label' => lang('gen_hamradio_pota')],
 	['name' => 'operator', 'label' => lang('gen_hamradio_operator')],
+	['name' => 'comment', 'label' => lang('general_word_comment'), 'default' => 'false'],
 ];
 ?>
 <div id="useroptions">
@@ -35,7 +36,7 @@ $column_items = [
 	</div>
 	<div class="row g-2">
 		<?php foreach ($column_items as $col) {
-			$checked = (($options->{$col['name']}->show ?? "true") == "true");
+			$checked = (($options->{$col['name']}->show ?? $col['default'] ?? "true") == "true");
 			$input_id = 'opt_col_' . $col['name'];
 		?>
 			<div class="col-6">

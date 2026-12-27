@@ -78,6 +78,7 @@ $logbook_column_base_options = [
 	'Distance' => lang('gen_hamradio_distance'),
 	'Operator' => lang('gen_hamradio_operator'),
 	'Name' => lang('general_word_name'),
+	'Comment' => lang('general_word_comment'),
 	'Flag' => lang('general_word_flag'),
 ];
 
