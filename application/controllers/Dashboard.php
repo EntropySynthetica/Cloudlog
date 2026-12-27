@@ -104,13 +104,19 @@ class Dashboard extends CI_Controller
 			// Create cache key based on user and active logbook
 			$cache_key = 'dashboard_stats_' . $this->session->userdata('user_id') . '_' . $this->session->userdata('active_station_logbook');
 			$cache_ttl = 900; // 15 minutes
+
+			// QSO, country and QSL counts can cover all of the user's locations instead of the active logbook
+			$count_locations_array = $this->logbooks_model->list_count_locations();
+			$count_cache_key = $this->logbooks_model->counts_all_locations()
+				? 'dashboard_stats_' . $this->session->userdata('user_id') . '_all'
+				: $cache_key;
 			
 			// Try to get QSO statistics from cache
-			$qso_stats = $this->cache->get($cache_key . '_qso');
+			$qso_stats = $this->cache->get($count_cache_key . '_qso');
 			if (!$qso_stats || !isset($qso_stats['prev_month_mtd_qsos'])) {
 				// Cache miss - query database
-				$qso_stats = $this->logbook_model->get_qso_statistics_consolidated($logbooks_locations_array);
-				$this->cache->save($cache_key . '_qso', $qso_stats, $cache_ttl);
+				$qso_stats = $this->logbook_model->get_qso_statistics_consolidated($count_locations_array);
+				$this->cache->save($count_cache_key . '_qso', $qso_stats, $cache_ttl);
 			}
 			$data['todays_qsos'] = $qso_stats['todays_qsos'];
 			$data['total_qsos'] = $qso_stats['total_qsos'];
@@ -119,11 +125,11 @@ class Dashboard extends CI_Controller
 			$data['year_qsos'] = $qso_stats['year_qsos'];
 
 			// Try to get countries statistics from cache
-			$countries_stats = $this->cache->get($cache_key . '_countries');
+			$countries_stats = $this->cache->get($count_cache_key . '_countries');
 			if (!$countries_stats) {
 				// Cache miss - query database
-				$countries_stats = $this->logbook_model->get_countries_statistics_consolidated($logbooks_locations_array);
-				$this->cache->save($cache_key . '_countries', $countries_stats, $cache_ttl);
+				$countries_stats = $this->logbook_model->get_countries_statistics_consolidated($count_locations_array);
+				$this->cache->save($count_cache_key . '_countries', $countries_stats, $cache_ttl);
 			}
 			
 			$data['total_countries'] = $countries_stats['Countries_Worked'];
@@ -170,11 +176,11 @@ class Dashboard extends CI_Controller
 			}
 
 			// Try to get QSL statistics from cache
-			$QSLStatsBreakdownArray = $this->cache->get($cache_key . '_qsl');
+			$QSLStatsBreakdownArray = $this->cache->get($count_cache_key . '_qsl');
 			if (!$QSLStatsBreakdownArray) {
 				// Cache miss - query database
-				$QSLStatsBreakdownArray = $this->logbook_model->get_QSLStats($logbooks_locations_array);
-				$this->cache->save($cache_key . '_qsl', $QSLStatsBreakdownArray, $cache_ttl);
+				$QSLStatsBreakdownArray = $this->logbook_model->get_QSLStats($count_locations_array);
+				$this->cache->save($count_cache_key . '_qsl', $QSLStatsBreakdownArray, $cache_ttl);
 			}
 
 			$data['total_qsl_sent'] = $QSLStatsBreakdownArray['QSL_Sent'];
@@ -220,7 +226,7 @@ class Dashboard extends CI_Controller
 			return;
 		}
 
-		$logbooks_locations_array = $this->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $this->logbooks_model->list_count_locations();
 
 		if (empty($logbooks_locations_array)) {
 			$data['todays_qsos'] = 0;

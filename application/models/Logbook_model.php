@@ -92,6 +92,12 @@ class Logbook_model extends CI_Model
           $CI->cache->delete($cache_key . '_vucc');
           $CI->cache->delete($cache_key . '_qsl');
         }
+
+        // Counts across all of the user's own locations
+        $cache_key = 'dashboard_stats_' . $user_id . '_all';
+        $CI->cache->delete($cache_key . '_qso');
+        $CI->cache->delete($cache_key . '_countries');
+        $CI->cache->delete($cache_key . '_qsl');
       }
     } else {
       // No station specified - clear all dashboard cache (nuclear option)
@@ -3271,7 +3277,7 @@ class Logbook_model extends CI_Model
 
     $CI = &get_instance();
     $CI->load->model('logbooks_model');
-    $logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+    $logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 
     if (!$logbooks_locations_array) {
       return null;
@@ -3540,7 +3546,7 @@ class Logbook_model extends CI_Model
 
     $CI = &get_instance();
     $CI->load->model('logbooks_model');
-    $logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+    $logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 
     if (!$logbooks_locations_array) {
       return null;
@@ -3568,7 +3574,7 @@ class Logbook_model extends CI_Model
 
     $CI = &get_instance();
     $CI->load->model('logbooks_model');
-    $logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+    $logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 
     if (!$logbooks_locations_array) {
       return null;
@@ -3694,7 +3700,7 @@ class Logbook_model extends CI_Model
 
     $CI = &get_instance();
     $CI->load->model('logbooks_model');
-    $logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+    $logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 
     if (!$logbooks_locations_array) {
       return null;
@@ -3718,7 +3724,7 @@ class Logbook_model extends CI_Model
 
     $CI = &get_instance();
     $CI->load->model('logbooks_model');
-    $logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+    $logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 
     if (!$logbooks_locations_array) {
       return null;
@@ -3742,7 +3748,7 @@ class Logbook_model extends CI_Model
 
     $CI = &get_instance();
     $CI->load->model('logbooks_model');
-    $logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+    $logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 
     if (!$logbooks_locations_array) {
       return null;
@@ -3907,7 +3913,7 @@ class Logbook_model extends CI_Model
   {
     $CI = &get_instance();
     $CI->load->model('logbooks_model');
-    $logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+    $logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 
     if (!$logbooks_locations_array) {
       return null;

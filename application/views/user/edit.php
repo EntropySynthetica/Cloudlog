@@ -46,6 +46,7 @@ $dashboard_vuccgrids_card = !empty($dashboard_vuccgrids_card);
 $dashboard_hamsat_card = !empty($dashboard_hamsat_card);
 $dashboard_map_greyline = !isset($dashboard_map_greyline) || $dashboard_map_greyline;
 $dashboard_map_moon = !empty($dashboard_map_moon);
+$dashboard_count_all_locations = !empty($dashboard_count_all_locations);
 $menu_show_qsl_cards = !isset($menu_show_qsl_cards) || $menu_show_qsl_cards;
 $menu_show_sstv_images = !empty($menu_show_sstv_images);
 
@@ -834,6 +835,13 @@ $submit_label = $is_add ? lang('account_create_account') : lang('account_save_ac
 												<input name="user_dashboard_enable_map_moon" class="form-check-input" type="checkbox" role="switch" id="DashboardMapMoonCheck" <?php if ($dashboard_map_moon) echo 'checked'; ?>>
 												<label class="form-check-label" for="DashboardMapMoonCheck">Enable Dashboard Map Moon Layer</label>
 												<small class="form-text text-muted d-block">Shades where the Moon is below the horizon</small>
+											</div>
+										</div>
+										<div class="col-md-6">
+											<div class="form-check form-switch py-1">
+												<input name="user_dashboard_count_all_locations" class="form-check-input" type="checkbox" role="switch" id="DashboardCountAllLocationsCheck" <?php if ($dashboard_count_all_locations) echo 'checked'; ?>>
+												<label class="form-check-label" for="DashboardCountAllLocationsCheck">Count QSOs From All My Locations</label>
+												<small class="form-text text-muted d-block">Dashboard counts and Statistics use all your station locations, not just the active logbook</small>
 											</div>
 										</div>
 									</div>

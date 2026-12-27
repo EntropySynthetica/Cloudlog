@@ -4,6 +4,7 @@ class Logbooks_model extends CI_Model {
 
 	// Cache for list_logbook_relationships to avoid redundant queries
 	private $relationship_cache = array();
+	private $own_location_ids = null;
 	private $slp_permission_column = null;
 
 	private function get_slp_permission_column() {
@@ -580,6 +581,36 @@ class Logbooks_model extends CI_Model {
 			$this->get_nav_cache()->save($cache_key, $relationships_array, 300);
 		}
 		return $relationships_array;
+	}
+
+	/**
+	 * Whether the logged-in user wants dashboard and statistics counts to
+	 * cover all of their own station locations (Account > Dashboard Options).
+	 */
+	public function counts_all_locations() {
+		$options_map = $this->user_options_model->get_dashboard_options_map();
+		return ($options_map['dashboard_count_all_locations']['enabled'] ?? 'false') === 'true';
+	}
+
+	/**
+	 * Station location IDs to use when counting QSOs for the logged-in user:
+	 * all of their own locations if they opted in, otherwise the locations
+	 * linked to the active logbook.
+	 */
+	public function list_count_locations() {
+		if ($this->counts_all_locations()) {
+			if ($this->own_location_ids === null) {
+				$this->db->select('station_id');
+				$this->db->where('user_id', (int) $this->session->userdata('user_id'));
+				$this->own_location_ids = array_column($this->db->get('station_profile')->result_array(), 'station_id');
+			}
+			// No locations of their own (e.g. only uses a shared logbook): keep the active logbook
+			if (!empty($this->own_location_ids)) {
+				return $this->own_location_ids;
+			}
+		}
+
+		return $this->list_logbook_relationships($this->session->userdata('active_station_logbook'));
 	}
 
 	function list_logbooks_linked($logbook_id) {

@@ -134,7 +134,7 @@
 	function getUniqueCallsigns() {
 		$CI =& get_instance();
 		$CI->load->model('logbooks_model');
-		$logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 	
 		if (!$logbooks_locations_array) {
 		  return null;
@@ -154,7 +154,7 @@
 	function getUniqueCallsignsModes() {
 		$CI =& get_instance();
 		$CI->load->model('logbooks_model');
-		$logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 	
 		if (!$logbooks_locations_array) {
 		  return null;
@@ -174,7 +174,7 @@
 	function getUniqueCallsignsBands() {
 		$CI =& get_instance();
 		$CI->load->model('logbooks_model');
-		$logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 	
 		if (!$logbooks_locations_array) {
 		  return null;
@@ -194,7 +194,7 @@
 	function getUniqueCallsignsTotal() {
 		$CI =& get_instance();
 		$CI->load->model('logbooks_model');
-		$logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 	
 		if (!$logbooks_locations_array) {
 		  return null;
@@ -219,7 +219,7 @@
 	function getUniqueCallsignsConsolidated() {
 		$CI =& get_instance();
 		$CI->load->model('logbooks_model');
-		$logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 	
 		if (!$logbooks_locations_array) {
 		  return array(
@@ -309,7 +309,7 @@
 	function modeBandQso() {
 		$CI =& get_instance();
 		$CI->load->model('logbooks_model');
-		$logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 	
 		if (!$logbooks_locations_array) {
 		  return null;
@@ -329,7 +329,7 @@
 	function get_bands() {
 		$CI =& get_instance();
 		$CI->load->model('logbooks_model');
-		$logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 	
 		if (!$logbooks_locations_array) {
 		  return null;
@@ -353,7 +353,7 @@
 	function get_modes() {
 		$CI =& get_instance();
 		$CI->load->model('logbooks_model');
-		$logbooks_locations_array = $CI->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $CI->logbooks_model->list_count_locations();
 	
 		if (!$logbooks_locations_array) {
 		  return null;

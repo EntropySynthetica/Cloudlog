@@ -762,6 +762,7 @@ class User extends CI_Controller
 			$data['dashboard_hamsat_card'] = false;
 			$data['dashboard_map_greyline'] = true;
 			$data['dashboard_map_moon'] = false;
+			$data['dashboard_count_all_locations'] = false;
 			$data['menu_show_qsl_cards'] = true;
 			$data['menu_show_sstv_images'] = false;
 
@@ -842,6 +843,10 @@ class User extends CI_Controller
 					} else {
 						$data['dashboard_map_moon'] = false;
 					}
+				}
+
+				if ($option_name == 'dashboard_count_all_locations' && $option_key == 'enabled') {
+					$data['dashboard_count_all_locations'] = ($item->option_value == 'true');
 				}
 			}
 
@@ -1042,6 +1047,12 @@ class User extends CI_Controller
 							$this->user_options_model->set_option('dashboard', 'dashboard_map_moon', array('enabled' => 'true'));
 						} else {
 							$this->user_options_model->set_option('dashboard', 'dashboard_map_moon', array('enabled' => 'false'));
+						}
+
+						if (isset($_POST['user_dashboard_count_all_locations'])) {
+							$this->user_options_model->set_option('dashboard', 'dashboard_count_all_locations', array('enabled' => 'true'));
+						} else {
+							$this->user_options_model->set_option('dashboard', 'dashboard_count_all_locations', array('enabled' => 'false'));
 						}
 
 						if (isset($_POST['user_menu_show_sstv_images'])) {

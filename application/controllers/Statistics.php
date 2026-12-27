@@ -224,7 +224,8 @@ class Statistics extends CI_Controller {
 			$this->db->where('COL_TIME_ON <=', $end_date . ' 23:59:59');
 			$data['total_qsos'] = $this->db->count_all_results($this->config->item('table_name'));
 		} else {
-			$data['total_qsos'] = $this->logbook_model->total_qsos();
+			$this->load->model('logbooks_model');
+			$data['total_qsos'] = $this->logbook_model->total_qsos($this->logbooks_model->list_count_locations());
 		}
 		
 		// Unique callsigns
@@ -305,7 +306,7 @@ class Statistics extends CI_Controller {
 		$this->load->model('logbook_model');
 		$this->load->model('logbooks_model');
 		
-		$logbooks_locations_array = $this->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $this->logbooks_model->list_count_locations();
 		
 		if (!$logbooks_locations_array) {
 			header('Content-Type: application/json');
@@ -373,7 +374,7 @@ class Statistics extends CI_Controller {
 		$this->load->model('logbook_model');
 		$this->load->model('logbooks_model');
 		
-		$logbooks_locations_array = $this->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $this->logbooks_model->list_count_locations();
 		
 		if (!$logbooks_locations_array) {
 			header('Content-Type: application/json');
@@ -408,7 +409,7 @@ class Statistics extends CI_Controller {
 		$this->load->model('logbook_model');
 		$this->load->model('logbooks_model');
 		
-		$logbooks_locations_array = $this->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $this->logbooks_model->list_count_locations();
 		
 		if (!$logbooks_locations_array) {
 			header('Content-Type: application/json');
@@ -473,7 +474,7 @@ class Statistics extends CI_Controller {
 
 	private function get_total_countries($start_date = null, $end_date = null) {
 		$this->load->model('logbooks_model');
-		$logbooks_locations_array = $this->logbooks_model->list_logbook_relationships($this->session->userdata('active_station_logbook'));
+		$logbooks_locations_array = $this->logbooks_model->list_count_locations();
 		
 		$this->db->select('COUNT(DISTINCT COL_COUNTRY) as count');
 		$this->db->from($this->config->item('table_name'));
